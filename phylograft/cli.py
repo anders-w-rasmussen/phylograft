@@ -132,7 +132,7 @@ def cmd_run(a):
     ds, unseen = load(a.vcf, a.outgroup, a.use_pl, a.sites, a.genome_sites, a.samples); names = ds["cell_names"]; n2i = {nm: i for i, nm in enumerate(names)}; n = len(names)
     lik = Lik(ds["ref"], ds["alt"], K=1, unseen=unseen)
     if unseen is not None and float(((ds["alt"] >= unseen.k).sum(0) == 1).mean()) < 0.01: say("note: almost no site of this file has the variant in one sample only. Such sites seem to have been left out, so the branches to single samples come out too short")
-    if unseen is None and "gl" not in ds and float((ds["alt"].max(0) >= 2).mean()) > 0.99: say("note: in almost every site of this file some sample shows the variant. If sites without a variant were left out, --method v4.4 --sites variant is the model for it")
+    if unseen is None and "gl" not in ds and float((ds["alt"].max(0) >= 2).mean()) > 0.99: say("note: in almost every site of this file some sample shows the variant. If sites without a variant were left out, --sites variant is the model for it")
     if "gl" in ds: lik.set_gl(ds["gl"])
     else: lik.rho = res[0]["rho"]; lik.amp = res[0]["amp"]; lik.set_emissions(res[0]["eps"], np.array(res[0]["ado"]))
     lls = []

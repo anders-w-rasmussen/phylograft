@@ -19,10 +19,16 @@ phylograft run   cells.vcf --out tree/ --bootstrap 100       # with bootstrap su
 Input: one VCF with one column per cell and read counts (`AD`) or genotype likelihoods (`PL`).
 Output in `tree/`: `tree.nwk`, `tree_rooted.nwk` (with `--outgroup`), `tree_support.nwk`, `report.json`.
 
-For a VCF that holds variant sites only (add `--samples colonies` for single-cell-derived colonies sequenced in bulk):
+If the VCF holds variant sites only (the usual output of a variant caller), say so:
 
 ```
-phylograft run calls.vcf --out tree/ --method v4.4 --sites variant
+phylograft run calls.vcf --out tree/ --sites variant
+```
+
+For single-cell-derived colonies sequenced in bulk:
+
+```
+phylograft run colonies.vcf --out tree/ --sites variant --samples colonies
 ```
 
 `phylograft run --help` lists every option. A small example is in `phylograft/data/example.vcf`.

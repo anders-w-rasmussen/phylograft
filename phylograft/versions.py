@@ -1,6 +1,6 @@
 """Method versions: every pinned configuration of the search, by name. `default()` is the most recent APPROVED one (benchmarked
 on the sim6 regression suite and recorded in the README); candidates are selectable with --method but not the default."""
-LATEST_APPROVED = "v4.3"
+LATEST_APPROVED = "v4.4"
 
 VERSIONS = {
     "v3.3": dict(status="superseded", date="2026-10-13", starts=1,
@@ -126,9 +126,9 @@ VERSIONS["v4.3b"] = dict(VERSIONS["v4.3s"], note=VERSIONS["v4.3s"]["note"].repla
 VERSIONS["v4.3"] = dict(VERSIONS["v4.3s"], status="approved", note=VERSIONS["v4.3s"]["note"].replace("with the same sweeps", "with the same sweeps from 500 cells, without them (the v4.2 search) below 500").replace(" Candidate until gate 43d and the approval list are read.", " Approved 2026-11-13 (gate 43d, approval list A-F in docs/design/parallel_track.md); one start with 16 workers from 1,000 cells, four serial starts below."),
                         game=dict(VERSIONS["v4.3s"]["game"], below=[dict(cells=1000, game=_SER), dict(cells=500, game=dict(far_sweeps=0, big_at=""))]))
 
-# v4.4 (candidate): the v4.3 search, plus `--sites variant` for input that holds only the sites a caller reported (ascertain.py): the
+# v4.4 (default): the v4.3 search, plus `--sites variant` for input that holds only the sites a caller reported (ascertain.py): the
 # likelihood then covers the whole genome, with the germline as a leaf. With `--sites all` (default) it is v4.3, tree for tree.
-VERSIONS["v4.4"] = dict(VERSIONS["v4.3"], date="2026-12-15", status="candidate", variant_only=True, note="v4.3 search; --sites variant: likelihood of the whole genome for variant-only input, germline leaf inside the search; --samples colonies: no dropout, no amplification error, read error 1%. With --sites all identical to v4.3.")
+VERSIONS["v4.4"] = dict(VERSIONS["v4.3"], date="2026-12-15", status="approved", variant_only=True, note="v4.3 search; --sites variant: likelihood of the whole genome for variant-only input, germline leaf inside the search; --samples colonies: no dropout, no amplification error, read error 1%. With --sites all identical to v4.3.")
 
 
 def default(): return LATEST_APPROVED
