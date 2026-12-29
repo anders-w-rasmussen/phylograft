@@ -1,6 +1,4 @@
-# phyloGRAFT
 
-Maximum-likelihood single-cell phylogenies from a VCF.
 
 ## Install
 
