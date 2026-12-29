@@ -1,0 +1,25 @@
+[build-system]
+requires = ["maturin>=1.5,<2"]
+build-backend = "maturin"
+
+[project]
+name = "phylograft"
+version = "0.5.0"
+description = "phyloGRAFT: single-cell phylogenies from read counts or genotype likelihoods, CellPhy-class accuracy, built to scale"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "numba>=0.58", "scipy>=1.10"]
+
+[project.optional-dependencies]
+learned = ["torch>=2.0"]
+
+[project.scripts]
+phylograft = "phylograft.cli:main"
+
+[tool.maturin]
+python-source = "."
+module-name = "phylograft._core"
+manifest-path = "rust/Cargo.toml"
+python-packages = ["phylograft"]
+include = [{ path = "phylograft/models/*.pt", format = "wheel" }, { path = "phylograft/data/example.vcf", format = "wheel" }]
+exclude = ["phylograft/_core*.so"]

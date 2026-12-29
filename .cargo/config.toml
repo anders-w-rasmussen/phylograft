@@ -1,0 +1,2 @@
+[build]
+rustflags = ["-C", "target-cpu=x86-64-v3"]   # AVX2 + FMA (every cluster node: Haswell and later); the wheel requires it too. Copy of rust/.cargo/config.toml: cargo reads the config from the working directory, and maturin builds from the repo root

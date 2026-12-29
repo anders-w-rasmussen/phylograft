@@ -1,0 +1,19 @@
+[package]
+name = "phylograft_core"
+version = "0.5.0"
+edition = "2021"
+
+[lib]
+name = "phylograft_core"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.30", features = ["extension-module", "abi3-py310"] }
+numpy = "0.30"
+rayon = "1.12"
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = "fat"
+panic = "unwind"
